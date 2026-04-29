@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wisk Automation</title>
+  <link rel="stylesheet" href="sidebar.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>🎨 Wisk Automation</h1>
+      <p class="subtitle">Batch Image Generator</p>
+    </header>
+
+    <!-- Status Badge -->
+    <div class="status-bar">
+      <div class="status-left">
+        <span class="status-indicator" id="statusIndicator"></span>
+        <span class="status-text" id="statusText">Ready</span>
+      </div>
+      <div class="project-id" id="projectId" title="Whisk Project ID">
+        <span class="project-icon">🔗</span>
+        <span class="project-text" id="projectIdText">No project</span>
+      </div>
+    </div>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar" id="statsBar" style="display: none;">
+      <div class="stat-item">
+        <span class="stat-icon">📝</span>
+        <span class="stat-value" id="statPrompts">0/0</span>
+        <span class="stat-label">Prompts</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">🖼️</span>
+        <span class="stat-value" id="statImages">0/0</span>
+        <span class="stat-label">Images</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-icon">❌</span>
+        <span class="stat-value" id="statFailed">0</span>
+        <span class="stat-label">Failed</span>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="main">
+        <span class="tab-icon">⚙️</span>
+        <span>Controls</span>
+      </button>
+      <button class="tab-btn" data-tab="logs">
+        <span class="tab-icon">📜</span>
+        <span>Logs</span>
+        <span class="log-badge" id="logBadge" style="display: none;">0</span>
+      </button>
+    </div>
+
+    <!-- Main Tab Content -->
+    <div class="tab-content active" id="mainTab">
+      <!-- Input Section -->
+      <section class="section" id="inputSection">
+        <h2>📝 Prompts</h2>
+
+        <!-- File Input -->
+        <div class="input-group">
+          <label for="fileInput" class="file-label">
+            <span class="file-icon">📁</span>
+            <span>Choose .txt file</span>
+          </label>
+          <input type="file" id="fileInput" accept=".txt" hidden>
+          <span class="file-name" id="fileName">No file selected</span>
+        </div>
+
+        <!-- Or Manual Input -->
+        <div class="divider">
+          <span>or enter manually</span>
+        </div>
+
+        <textarea
+          id="manualPrompts"
+          placeholder="Enter prompts (one per line or IMAGE PROMPT format)"
+          rows="4"
+        ></textarea>
+
+        <!-- Folder Name -->
+        <div class="input-group">
+          <label for="folderName">📁 Save folder name:</label>
+          <input
+            type="text"
+            id="folderName"
+            placeholder="Enter folder name (required)"
+          >
+        </div>
+      </section>
+
+      <!-- Prompts Preview -->
+      <section class="section collapsible" id="promptsPreview" style="display: none;">
+        <div class="section-header" id="promptsHeader">
+          <h2>📋 Prompts (<span id="promptCount">0</span>)</h2>
+          <span class="collapse-icon">▼</span>
+        </div>
+        <div class="section-content" id="promptsContent">
+          <div class="prompts-list" id="promptsList"></div>
+        </div>
+      </section>
+
+      <!-- Resume Section -->
+      <section class="section resume-section" id="resumeSection" style="display: none;">
+        <h2>🔄 Resume Previous Session</h2>
+        <div class="resume-info" id="resumeInfo"></div>
+        <div class="resume-buttons">
+          <button id="resumeBtn" class="btn btn-success">
+            ▶️ Resume
+          </button>
+          <button id="clearProgressBtn" class="btn btn-secondary">
+            🗑️ Start Fresh
+          </button>
+        </div>
+      </section>
+
+      <!-- Controls -->
+      <section class="controls">
+        <button id="startBtn" class="btn btn-primary" disabled>
+          ▶️ Start
+        </button>
+        <button id="pauseBtn" class="btn btn-secondary" disabled>
+          ⏸️ Pause
+        </button>
+        <button id="stopBtn" class="btn btn-danger" disabled>
+          ⏹️ Stop
+        </button>
+      </section>
+
+      <!-- Progress Section -->
+      <section class="section progress-section" id="progressSection" style="display: none;">
+        <h2>⏳ Progress</h2>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-stats">
+          <span class="progress-text" id="progressText">0 / 0 prompts</span>
+          <span class="progress-eta" id="progressEta"></span>
+        </div>
+        <div class="current-prompt-preview" id="currentPromptPreview"></div>
+      </section>
+    </div>
+
+    <!-- Logs Tab Content -->
+    <div class="tab-content" id="logsTab">
+      <div class="logs-toolbar">
+        <div class="logs-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn success" data-filter="success">✓</button>
+          <button class="filter-btn error" data-filter="error">✗</button>
+          <button class="filter-btn download" data-filter="download">⬇</button>
+        </div>
+        <button id="clearLogsBtn" class="btn-small">🗑️ Clear</button>
+      </div>
+      <div class="logs-container" id="logsContainer">
+        <div class="log-entry log-info log-type-info">Ready to process prompts...</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="sidebar.js"></script>
+</body>
+</html>

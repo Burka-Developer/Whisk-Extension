@@ -1,0 +1,34 @@
+IMAGE PROMPT 1
+Anime cinematic style.
+Character: Aiden, male, 19 years old, light tan skin tone.
+Setting: A rooftop overlooking a neon-lit cyberpunk city at night.
+Camera: Wide establishing shot from low angle.
+Lighting: Soft neon glow with deep purple and blue tones.
+
+IMAGE PROMPT 2
+Anime cinematic style.
+Character: Ren, male, 19 years old, pale skin tone, silver hair.
+Setting: A quiet library with tall bookshelves and warm lamplight.
+Camera: Medium close-up shot, character reading a book.
+Lighting: Warm golden light from desk lamp, soft shadows.
+
+IMAGE PROMPT 3
+Anime cinematic style.
+Character: Maya, female, 22 years old, dark skin tone, curly hair.
+Setting: A bustling marketplace in a fantasy medieval town.
+Camera: Over-the-shoulder shot looking at colorful stalls.
+Lighting: Bright afternoon sunlight with warm tones.
+
+IMAGE PROMPT 4
+Anime cinematic style.
+Character: Kai, male, 25 years old, olive skin tone, short black hair.
+Setting: A spaceship cockpit with holographic displays.
+Camera: Close-up on face with reflections of stars in eyes.
+Lighting: Cool blue from holographic screens, dark ambient.
+
+IMAGE PROMPT 5
+Anime cinematic style.
+Character: Luna, female, 18 years old, fair skin, long white hair.
+Setting: A moonlit garden with white roses and a marble fountain.
+Camera: Full body shot, character in flowing dress.
+Lighting: Soft moonlight creating ethereal silver glow.
